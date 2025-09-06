@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Belajar Jaringan - SMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-1: #ffdff0;
+      --pink-2: #ff90c1;
+      --accent-yellow: #fff176; /* nuansa kuning */
+      --text-white: #ffffff;
+      --glass: rgba(255,255,255,0.07);
+      --glass-2: rgba(255,255,255,0.06);
+      --shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(135deg,var(--pink-1),var(--pink-2));color:var(--text-white);-webkit-font-smoothing:antialiased}
+
+    header{position:sticky;top:12px;padding:14px 22px;backdrop-filter: blur(6px);display:flex;align-items:center;gap:18px;z-index:50;margin:12px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));box-shadow:var(--shadow)}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#fff3b0,#ffd1ea);display:flex;align-items:center;justify-content:center;font-weight:700;color:#222}
+    nav{margin-left:auto;display:flex;gap:10px}
+    nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text-white);font-weight:600}
+    nav a:hover{background:var(--glass)}
+
+    .container{max-width:1100px;margin:28px auto;padding:18px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+    h1{margin:6px 0;font-size:28px}
+    p.lead{color:rgba(255,255,255,0.92);line-height:1.5}
+
+    /* materi grid */
+    .materi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+    .materi-item{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));transition:transform .18s ease, box-shadow .18s ease}
+    .materi-item:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.18)}
+    .materi-item h3{margin:6px 0}
+    .badge{display:inline-block;padding:6px 8px;border-radius:8px;font-weight:700;background:var(--accent-yellow);color:#111}
+
+    /* topologi */
+    .topologi-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+    .topo{padding:14px;border-radius:12px;background:var(--glass-2)}
+    .svg-box{background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+
+    /* kuis */
+    .quiz-area{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    .question{font-weight:600;margin-bottom:8px}
+    .options{display:flex;flex-direction:column;gap:8px}
+    .option{padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);cursor:pointer}
+    .option.correct{outline:2px solid rgba(255,255,255,0.12)}
+    .option.wrong{opacity:0.6}
+
+    .controls{display:flex;gap:8px;margin-top:12px}
+    button.btn{background:var(--accent-yellow);border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+    button.btn.secondary{background:transparent;border:2px solid rgba(255,255,255,0.06);color:var(--text-white)}
+
+    /* nilai */
+    .scores{display:flex;flex-direction:column;gap:8px}
+    .score-item{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:10px;background:rgba(255,255,255,0.03)}
+
+    footer{margin-top:24px;padding:14px;color:rgba(255,255,255,0.8);text-align:center}
+
+    /* responsive */
+    @media (max-width:880px){.hero{grid-template-columns:1fr} .quiz-area{grid-template-columns:1fr}}
+
+    /* small helpers */
+    code{background:rgba(255,255,255,0.04);padding:6px;border-radius:6px}
+    details summary{cursor:pointer}
+  </style>
+</head>
+<body>
+  <header class="card">
+    <div class="logo">
+      <div class="mark">J</div>
+      <div>
+        <div style="font-weight:700">Belajar Jaringan</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.8)">SMK • Dasar sampai praktek</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#home">Beranda</a>
+      <a href="#materi">Materi</a>
+      <a href="#topologi">Topologi</a>
+      <a href="#lab">Lab</a>
+      <a href="#kuis">Kuis</a>
+      <a href="#nilai">Nilai</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="card">
+        <h1>Selamat datang di <span style="color:var(--accent-yellow);">Belajar Jaringan</span></h1>
+        <p class="lead">Website ini dibuat untuk siswa SMK tingkat kelas 10–12. Materi lengkap, penjelasan rinci, contoh gambar topologi (SVG), latihan lab dan kuis interaktif yang menyimpan skor secara lokal. Warna tema: merah muda gradasi pink dengan font putih dan aksen kuning.</p>
+
+        <div style="margin-top:16px">
+          <h3 class="badge">Level: Dasar → Menengah</h3>
+        </div>
+
+        <div class="materi-grid">
+          <div class="materi-item">
+            <h3>Konsep Dasar Jaringan</h3>
+            <p>Pengertian jaringan komputer, manfaat jaringan (berbagi sumber daya, komunikasi, pusat data), tipe-tipe jaringan (LAN, MAN, WAN), model client-server vs peer-to-peer.</p>
+          </div>
+          <div class="materi-item">
+            <h3>OSI Model (7 Lapisan)</h3>
+            <p>Penjelasan tiap lapisan: Physical, Data Link, Network, Transport, Session, Presentation, Application. Contoh protokol pada tiap lapisan dan fungsinya.</p>
+          </div>
+          <div class="materi-item">
+            <h3>TCP/IP & Protokol Penting</h3>
+            <p>Perbedaan TCP dan UDP, protokol: IP, ICMP, ARP, DHCP, DNS, HTTP(S), FTP, SMTP. Gambaran alur paket.</p>
+          </div>
+          <div class="materi-item">
+            <h3>Alamat IP & Subnetting</h3>
+            <p>IPv4: format dotted decimal, kelas alamat, konsep subnet mask, CIDR. Contoh menghitung network & broadcast address + jumlah host.</p>
+          </div>
+          <div class="materi-item">
+            <h3>Perangkat Jaringan</h3>
+            <p>Fungsi Hub, Switch, Router, Modem, Access Point, Bridge, Gateway. Perbedaan dan kapan digunakan.</p>
+          </div>
+          <div class="materi-item">
+            <h3>Kabel & Media Transmisi</h3>
+            <p>UTP (Cat5e, Cat6), STP, Fiber optic, konektor RJ-45, jenis kabel straight vs crossover.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" style="height:100%">
+        <h3>Ringkasan Cepat</h3>
+        <ul style="line-height:1.8;color:rgba(255,255,255,0.95)">
+          <li><strong>OSI:</strong> 7 lapis — pahami tiap fungsinya.</li>
+          <li><strong>IP:</strong> alamat unik, beri subnet agar efisien.</li>
+          <li><strong>Perangkat:</strong> switch = frame MAC; router = paket IP.</li>
+          <li><strong>Praktik:</strong> gunakan lab untuk konfigurasi dan troubleshooting.</li>
+        </ul>
+        <div style="margin-top:12px;font-size:13px">Tips: buka bagian <a href="#lab" style="color:var(--accent-yellow)">Lab</a> untuk panduan praktek step-by-step.</div>
+      </aside>
+    </section>
+
+    <!-- Materi detail -->
+    <section id="materi" style="margin-top:22px">
+      <div class="card">
+        <h2>Materi Lengkap & Mendalam</h2>
+        <p>Di bawah ini materi dipisah per topik. Buka untuk membaca detail.</p>
+
+        <details open style="margin-top:12px">
+          <summary><strong>1. Konsep Dasar Jaringan</strong></summary>
+          <div style="margin-top:8px">
+            <p>Jaringan komputer adalah kumpulan dua atau lebih perangkat yang saling terhubung untuk berbagi data dan sumber daya. Manfaat: berbagi file, printer, backup terpusat, komunikasi, akses internet bersama, dan manajemen sumber daya lebih efisien.</p>
+            <h4>Tipe Jaringan:</h4>
+            <ul>
+              <li><strong>LAN (Local Area Network)</strong>: jaringan lokal, biasanya di sekolah atau kantor.</li>
+              <li><strong>MAN (Metropolitan Area Network)</strong>: jaringan skala kota.</li>
+              <li><strong>WAN (Wide Area Network)</strong>: jaringan antar kota/negara, menggunakan ISP.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="margin-top:10px">
+          <summary><strong>2. OSI Model (7 Lapisan) — Penjelasan Lengkap</strong></summary>
+          <div style="margin-top:8px">
+            <ol>
+              <li><strong>Physical (Lapisan 1)</strong> — media fisik (kabel, sinyal listrik/optik), tugas: mengirimkan bit. Contoh: kabel UTP, fiber.</li>
+              <li><strong>Data Link (Lapisan 2)</strong> — mengatur framing, mengendalikan akses ke media, deteksi kesalahan frame. Contoh: Ethernet, MAC address, switch bekerja di sini.</li>
+              <li><strong>Network (Lapisan 3)</strong> — pengalamatan logis (IP), routing antar jaringan. Router bekerja di lapisan ini.</li>
+              <li><strong>Transport (Lapisan 4)</strong> — pengiriman end-to-end, segmentasi, kontrol aliran. Contoh: TCP (reliable), UDP (fast, connectionless).</li>
+              <li><strong>Session (Lapisan 5)</strong> — manajemen sesi/pertukaran data antar aplikasi.</li>
+              <li><strong>Presentation (Lapisan 6)</strong> — format data, enkripsi, kompresi.</li>
+              <li><strong>Application (Lapisan 7)</strong> — layanan aplikasi: HTTP, FTP, SMTP, DNS.
+              </li>
+            </ol>
+            <p>Contoh alur: browser (HTTP) akan meminta data — turun ke TCP (segment), IP (paket), Data Link (frame), Physical (bit).</p>
+          </div>
+        </details>
+
+        <details style="margin-top:10px">
+          <summary><strong>3. TCP vs UDP & Protokol Penting</strong></summary>
+          <div style="margin-top:8px">
+            <p><strong>TCP</strong> — koneksi teratur, pengiriman jaminan, pengurutan paket, cocok untuk HTTP, FTP, SMTP. <strong>UDP</strong> — tanpa koneksi, cepat, cocok untuk video streaming, DNS query, VoIP.</p>
+            <h4>Protokol Umum</h4>
+            <ul>
+              <li><strong>IP</strong> — pengalamatan dan routing.</li>
+              <li><strong>ICMP</strong> — pesan kontrol (ping).</li>
+              <li><strong>ARP</strong> — mapping IP ke MAC di jaringan lokal.</li>
+              <li><strong>DHCP</strong> — pemberian alamat IP otomatis.</li>
+              <li><strong>DNS</strong> — penerjemah nama domain menjadi IP.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="margin-top:10px">
+          <summary><strong>4. IP Addressing & Subnetting (Contoh Perhitungan)</strong></summary>
+          <div style="margin-top:8px">
+            <p>Alamat IPv4 terdiri dari 4 oktet (contoh: 192.168.1.10). Subnet mask menentukan bagian network dan host. Contoh: /24 = 255.255.255.0.</p>
+            <p><strong>Contoh:</strong> IP: 192.168.10.130/26 — apa network & broadcast?
+            <br>Prefix /26 berarti mask 255.255.255.192 (11000000). Blok host per subnet = 64 alamat. Network address untuk 192.168.10.130 berada pada 192.168.10.128, broadcast = 192.168.10.191, host range 192.168.10.129 - 192.168.10.190, jumlah host usable = 62.</p>
+
+            <p>Latihan: gunakan alat <em>Subnet Calculator</em> di bagian bawah untuk mencoba alamat lain.</p>
+          </div>
+        </details>
+
+        <details style="margin-top:10px">
+          <summary><strong>5. Perangkat Jaringan — Fungsi & Contoh</strong></summary>
+          <div style="margin-top:8px">
+            <ul>
+              <li><strong>Hub</strong>: broadcast semua port (jarang dipakai sekarang).</li>
+              <li><strong>Switch</strong>: belajar MAC address, forwarding selektif; VLAN pada managed switch.</li>
+              <li><strong>Router</strong>: menghubungkan jaringan berbeda, routing table, NAT.</li>
+              <li><strong>Modem</strong>: interface ke ISP (DSL, Kabel).</li>
+              <li><strong>Access Point</strong>: titik akses wireless, bisa standalone atau managed.
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="margin-top:10px">
+          <summary><strong>6. Keamanan Jaringan (Dasar)</strong></summary>
+          <div style="margin-top:8px">
+            <p>Topik penting: firewall, authentication (WPA2/WPA3), VLAN segmentation, enkripsi, prinsip least privilege, update firmware, backup konfigurasi. Praktik: pisahkan jaringan tamu dan internal.</p>
+          </div>
+        </details>
+
+        <details style="margin-top:10px">
+          <summary><strong>7. Troubleshooting & Tools</strong></summary>
+          <div style="margin-top:8px">
+            <p>Perintah yang sering dipakai:</p>
+            <ul>
+              <li><code>ping</code> — cek konektivitas</li>
+              <li><code>tracert</code> / <code>traceroute</code> — melacak jalur paket</li>
+              <li><code>ipconfig</code> / <code>ifconfig</code> / <code>ip addr</code> — informasi IP lokal</li>
+              <li><code>nslookup</code> / <code>dig</code> — cek DNS</li>
+            </ul>
+            <p>Langkah troubleshooting: Periksa kabel → lampu port → IP & gateway → DNS → traceroute → cek firewall.</p>
+          </div>
+        </details>
+
+        <details style="margin-top:10px">
+          <summary><strong>8. Praktik Lab (Step-by-step)</strong></summary>
+          <div style="margin-top:8px">
+            <ol>
+              <li>Siapkan 2 PC dan 1 switch. Hubungkan dengan kabel UTP straight.</li>
+              <li>Berikan IP static pada PC1: 192.168.5.10/24, PC2: 192.168.5.11/24.</li>
+              <li>Uji konektivitas: <code>ping 192.168.5.11</code>.</li>
+              <li>Tambahkan router virtual (atau gunakan 1 PC sebagai router) dan konfigurasi NAT jika perlu akses internet.</li>
+              <li>Praktikkan juga DHCP pada router, lalu kirimkan DHCP request dari PC.
+              </li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- Subnet calculator simple -->
+        <div style="margin-top:14px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02)">
+          <h3>Subnet Calculator Sederhana</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="sc-ip" placeholder="Contoh: 192.168.1.10" style="padding:8px;border-radius:8px;border:none;background:rgba(0,0,0,0.08);color:var(--text-white)" />
+            <input id="sc-prefix" placeholder="Prefix (contoh: 24)" style="padding:8px;border-radius:8px;border:none;background:rgba(0,0,0,0.08);color:var(--text-white);width:120px" />
+            <button class="btn" id="sc-calc">Hitung</button>
+          </div>
+          <div id="sc-result" style="margin-top:8px"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Topologi -->
+    <section id="topologi" style="margin-top:22px">
+      <div class="card">
+        <h2>Topologi Jaringan (Contoh Gambar & Penjelasan)</h2>
+        <p>Berikut contoh topologi umum beserta penjelasan. Gambar dibuat dengan SVG agar mudah dimodifikasi dan dicetak.</p>
+
+        <div class="topologi-wrap">
+          <!-- Star -->
+          <div class="topo">
+            <h3>Topologi Star</h3>
+            <div class="svg-box" style="margin-top:8px">
+              <svg width="220" height="140" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+                <rect rx="8" width="220" height="140" fill="none"/>
+                <!-- central -->
+                <circle cx="110" cy="70" r="18" fill="#fff" opacity="0.95" stroke="#222" stroke-width="1"/>
+                <text x="110" y="74" text-anchor="middle" font-size="10" fill="#222">Switch</text>
+                <!-- nodes -->
+                <g fill="#fff" stroke="#222">
+                  <circle cx="40" cy="30" r="12"/>
+                  <circle cx="40" cy="110" r="12"/>
+                  <circle cx="180" cy="30" r="12"/>
+                  <circle cx="180" cy="110" r="12"/>
+                </g>
+                <!-- lines -->
+                <line x1="110" y1="70" x2="40" y2="30" stroke="#fff" stroke-width="2" stroke-opacity="0.9"/>
+                <line x1="110" y1="70" x2="40" y2="110" stroke="#fff" stroke-width="2" stroke-opacity="0.9"/>
+                <line x1="110" y1="70" x2="180" y2="30" stroke="#fff" stroke-width="2" stroke-opacity="0.9"/>
+                <line x1="110" y1="70" x2="180" y2="110" stroke="#fff" stroke-width="2" stroke-opacity="0.9"/>
+              </svg>
+            </div>
+            <p style="margin-top:8px">Setiap perangkat terhubung ke titik pusat (biasanya switch). Mudah diagnosis & penambahan node, namun titik pusat menjadi single point of failure jika tidak redundan.</p>
+          </div>
+
+          <!-- Bus -->
+          <div class="topo">
+            <h3>Topologi Bus</h3>
+            <div class="svg-box" style="margin-top:8px">
+              <svg width="220" height="120" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+                <rect rx="8" width="220" height="120" fill="none"/>
+                <line x1="16" y1="60" x2="204" y2="60" stroke="#fff" stroke-width="3" stroke-opacity="0.9"/>
+                <g fill="#fff" stroke="#222">
+                  <rect x="30" y="44" width="24" height="24" rx="6"/>
+                  <rect x="80" y="44" width="24" height="24" rx="6"/>
+                  <rect x="130" y="44" width="24" height="24" rx="6"/>
+                  <rect x="180" y="44" width="24" height="24" rx="6"/>
+                </g>
+              </svg>
+            </div>
+            <p style="margin-top:8px">Semua perangkat terhubung ke satu kabel utama. Sederhana tapi skalabilitas & collison domain jadi masalah.</p>
+          </div>
+
+          <!-- Ring -->
+          <div class="topo">
+            <h3>Topologi Ring</h3>
+            <div class="svg-box" style="margin-top:8px">
+              <svg width="220" height="140" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+                <rect rx="8" width="220" height="140" fill="none"/>
+                <circle cx="110" cy="70" r="48" stroke="#fff" stroke-width="3" fill="none" stroke-opacity="0.9"/>
+                <g fill="#fff" stroke="#222">
+                  <circle cx="110" cy="22" r="8"/>
+                  <circle cx="162" cy="70" r="8"/>
+                  <circle cx="110" cy="118" r="8"/>
+                  <circle cx="58" cy="70" r="8"/>
+                </g>
+              </svg>
+            </div>
+            <p style="margin-top:8px">Data mengalir membentuk cincin. Jika satu sambungan putus, koneksi terganggu kecuali ada mekanisme redundancy.</p>
+          </div>
+
+          <!-- Mesh -->
+          <div class="topo">
+            <h3>Topologi Mesh</h3>
+            <div class="svg-box" style="margin-top:8px">
+              <svg width="220" height="140" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+                <rect rx="8" width="220" height="140" fill="none"/>
+                <g fill="#fff" stroke="#222">
+                  <circle cx="60" cy="40" r="8"/>
+                  <circle cx="160" cy="40" r="8"/>
+                  <circle cx="60" cy="100" r="8"/>
+                  <circle cx="160" cy="100" r="8"/>
+                </g>
+                <line x1="60" y1="40" x2="160" y2="40" stroke="#fff" stroke-width="2"/>
+                <line x1="60" y1="40" x2="60" y2="100" stroke="#fff" stroke-width="2"/>
+                <line x1="160" y1="40" x2="160" y2="100" stroke="#fff" stroke-width="2"/>
+                <line x1="60" y1="100" x2="160" y2="100" stroke="#fff" stroke-width="2"/>
+                <line x1="60" y1="40" x2="160" y2="100" stroke="#fff" stroke-width="2"/>
+                <line x1="160" y1="40" x2="60" y2="100" stroke="#fff" stroke-width="2"/>
+              </svg>
+            </div>
+            <p style="margin-top:8px">Setiap node mungkin terhubung ke banyak node lain. Redundansi sangat tinggi, cocok untuk backbone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lab -->
+    <section id="lab" style="margin-top:22px">
+      <div class="card">
+        <h2>Panduan Lab & Contoh Praktik</h2>
+        <p>Langkah praktis dan tugas lab yang dapat dikerjakan di kelas.</p>
+        <ol style="margin-top:8px">
+          <li>Konfigurasi IP statis pada Windows: Control Panel → Network & Internet → Adapter Settings → Properties → IPv4 → Use the following IP address.</li>
+          <li>Konfigurasi DHCP pada router: gunakan antarmuka web router, aktifkan DHCP pool (range), set gateway & DNS.</li>
+          <li>Setup VLAN di switch managed: buat VLAN 10 (Siswa), VLAN 20 (Guru), assign port sesuai kebutuhan.</li>
+          <li>Uji keamanan wireless: ganti SSID default, gunakan WPA2/AES, nonaktifkan WPS.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Kuis -->
+    <section id="kuis" style="margin-top:22px">
+      <div class="card">
+        <h2>Kuis Interaktif</h2>
+        <p>Kerjakan kuis ini. Skor akan disimpan di browser (localStorage) sehingga dapat dilihat di bagian <a href="#nilai" style="color:var(--accent-yellow)">Nilai</a>.</p>
+
+        <div class="quiz-area" style="margin-top:12px">
+          <div>
+            <div id="quiz-box" class="card" style="padding:16px">
+              <div id="question-area">
+                <!-- pertanyaan diisi lewat JS -->
+              </div>
+              <div class="controls">
+                <button class="btn" id="next-btn">Jawab & Lanjut</button>
+                <button class="btn secondary" id="reset-quiz">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card">
+            <h3>Aturan</h3>
+            <ol>
+              <li>10 pertanyaan, pilihan ganda.</li>
+              <li>Setiap jawaban benar mendapat 10 poin.</li>
+              <li>Skor final disimpan otomatis.</li>
+            </ol>
+            <div style="margin-top:12px">
+              <h4>Skor Cepat</h4>
+              <div class="scores">
+                <div class="score-item"><div>Skor Terakhir</div><div id="last-score">-</div></div>
+                <div class="score-item"><div>Skor Tertinggi</div><div id="best-score">-</div></div>
+                <div class="score-item"><div>Terakhir Dikerjakan</div><div id="last-date">-</div></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nilai -->
+    <section id="nilai" style="margin-top:22px">
+      <div class="card">
+        <h2>Nilai & Rekap Kuis</h2>
+        <p>Riwayat skor yang tersimpan di browser:</p>
+        <div id="history" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <footer>
+      Dibuat untuk pembelajaran SMK • Kamu bisa edit materi, menambah soal, atau menyesuaikan warna di file HTML ini.
+    </footer>
+  </main>
+
+  <script>
+    // ---------- Subnet Calculator ----------
+    function ipToInt(ip){
+      const parts = ip.split('.').map(Number);
+      if(parts.length!==4 || parts.some(p=>isNaN(p) || p<0 || p>255)) return null;
+      return ((parts[0]<<24)>>>0) + (parts[1]<<16) + (parts[2]<<8) + parts[3];
+    }
+    function intToIp(int){
+      return [(int>>>24)&255,(int>>>16)&255,(int>>>8)&255,int&255].join('.')
+    }
+    document.getElementById('sc-calc').addEventListener('click',()=>{
+      const ip = document.getElementById('sc-ip').value.trim();
+      const prefix = parseInt(document.getElementById('sc-prefix').value.trim());
+      const out = document.getElementById('sc-result');
+      out.innerHTML='';
+      const ipInt = ipToInt(ip);
+      if(ipInt===null || isNaN(prefix) || prefix<0 || prefix>32){ out.innerHTML='<div style="color:rgba(255,255,255,0.85)">Masukkan IP dan prefix yang valid (0-32).</div>'; return; }
+      const maskInt = prefix===0?0: (0xFFFFFFFF << (32-prefix))>>>0;
+      const network = ipInt & maskInt;
+      const broadcast = network | (~maskInt >>>0);
+      const hostCount = prefix>=31? (prefix===31?2:1) : (Math.pow(2,32-prefix)-2);
+      out.innerHTML = `<div style="line-height:1.6">
+        <div><strong>Network:</strong> ${intToIp(network)}</div>
+        <div><strong>Broadcast:</strong> ${intToIp(broadcast)}</div>
+        <div><strong>Netmask:</strong> ${intToIp(maskInt)}</div>
+        <div><strong>Host usable:</strong> ${prefix>=31? (hostCount===1? '1 (point-to-point or special)' : '0') : hostCount}</div>
+      </div>`;
+    });
+
+    // ---------- Quiz ----------
+    const quizData = [
+      {q:'Apa fungsi lapisan Network pada model OSI?', a:['Mengatur sinyal listrik','Routing dan pengalamatan logis','Pengurutan paket end-to-end','Enkripsi data'], correct:1},
+      {q:'Protokol mana yang menjamin pengiriman data (connection-oriented)?', a:['UDP','ICMP','TCP','ARP'], correct:2},
+      {q:'Port default untuk HTTP adalah...', a:['21','53','80','443'], correct:2},
+      {q:'Perangkat mana yang meneruskan frame berdasarkan MAC address?', a:['Router','Switch','Hub','Modem'], correct:1},
+      {q:'Topologi yang memiliki satu titik pusat disebut...', a:['Bus','Ring','Star','Mesh'], correct:2},
+      {q:'Kabel yang umum digunakan untuk gigabit ethernet adalah...', a:['Coaxial','Cat3','Cat5e/Cat6','Fiber saja'], correct:2},
+      {q:'Perintah Windows untuk melihat konfigurasi IP adalah...', a:['ifconfig','ipconfig','netstat','tracert'], correct:1},
+      {q:'Fungsi DHCP adalah...', a:['Menerjemah domain menjadi IP','Memberikan alamat IP otomatis','Menghubungkan jaringan','Menyimpan konfigurasi switch'], correct:1},
+      {q:'Protokol yang menerjemahkan nama domain menjadi alamat IP adalah...', a:['DHCP','DNS','FTP','SMTP'], correct:1},
+      {q:'Halaman web aman (HTTPS) biasanya menggunakan port...', a:['25','110','80','443'], correct:3}
+    ];
+
+    // state
+    let current = 0; let score = 0; let answered = false;
+    const quizBox = document.getElementById('quiz-box');
+    const questionArea = document.getElementById('question-area');
+    const lastScoreEl = document.getElementById('last-score');
+    const bestScoreEl = document.getElementById('best-score');
+    const lastDateEl = document.getElementById('last-date');
+
+    function loadStats(){
+      const last = JSON.parse(localStorage.getItem('quiz-last'));
+      const best = JSON.parse(localStorage.getItem('quiz-best'));
+      if(last){ lastScoreEl.textContent = last.score + ' / 100'; lastDateEl.textContent = new Date(last.date).toLocaleString(); }
+      else{ lastScoreEl.textContent='-'; lastDateEl.textContent='-'; }
+      if(best){ bestScoreEl.textContent = best.score + ' / 100'; } else bestScoreEl.textContent='-';
+    }
+    loadStats();
+
+    function showQuestion(i){
+      const it = quizData[i];
+      questionArea.innerHTML = '';
+      const qEl = document.createElement('div');
+      qEl.className='question';
+      qEl.textContent = (i+1)+'. ' + it.q;
+      questionArea.appendChild(qEl);
+      const opts = document.createElement('div'); opts.className='options';
+      it.a.forEach((text,idx)=>{
+        const o = document.createElement('div'); o.className='option'; o.textContent = String.fromCharCode(65+idx) + '. ' + text;
+        o.addEventListener('click',()=> selectOption(o,idx));
+        opts.appendChild(o);
+      });
+      questionArea.appendChild(opts);
+      answered = false;
+    }
+
+    function selectOption(elem, idx){
+      if(answered) return; answered = true;
+      const correctIdx = quizData[current].correct;
+      if(idx===correctIdx){ elem.classList.add('correct'); score += 10; }
+      else{ elem.classList.add('wrong');
+        // highlight correct
+        const opts = document.querySelectorAll('.option');
+        opts.forEach((o,i)=>{ if(i===correctIdx) o.classList.add('correct'); });
+      }
+    }
+
+    document.getElementById('next-btn').addEventListener('click',()=>{
+      if(!answered){ alert('Pilih jawaban terlebih dahulu lalu klik Lanjut/Submit.'); return; }
+      current++;
+      if(current<quizData.length){ showQuestion(current); }
+      else{ finishQuiz(); }
+    });
+
+    document.getElementById('reset-quiz').addEventListener('click',()=>{ if(confirm('Reset kuis? Skor akan hilang untuk sesi ini.')){ current=0; score=0; showQuestion(0); } });
+
+    function finishQuiz(){
+      const percent = score;
+      questionArea.innerHTML = `<div style="font-size:18px;font-weight:700">Selesai! Skor Anda: ${score} / 100</div><div style="margin-top:8px">Persentase: ${score}%</div>`;
+      // simpan
+      const now = new Date();
+      localStorage.setItem('quiz-last', JSON.stringify({score, date: now.toISOString()}));
+      const best = JSON.parse(localStorage.getItem('quiz-best'));
+      if(!best || score>best.score){ localStorage.setItem('quiz-best', JSON.stringify({score, date: now.toISOString()})); }
+      // simpan history
+      const history = JSON.parse(localStorage.getItem('quiz-history')||'[]');
+      history.unshift({score, date: now.toISOString()});
+      if(history.length>20) history.pop();
+      localStorage.setItem('quiz-history', JSON.stringify(history));
+      loadStats();
+      renderHistory();
+    }
+
+    function renderHistory(){
+      const history = JSON.parse(localStorage.getItem('quiz-history')||'[]');
+      const hEl = document.getElementById('history');
+      if(!history.length){ hEl.innerHTML='<div style="color:rgba(255,255,255,0.85)">Belum ada riwayat.</div>'; return; }
+      hEl.innerHTML = history.map(it=>`<div style="padding:10px;margin-bottom:8px;border-radius:8px;background:rgba(255,255,255,0.03)">${new Date(it.date).toLocaleString()} — <strong>${it.score}</strong> / 100</div>`).join('');
+    }
+
+    // init
+    showQuestion(0);
+    renderHistory();
+
+  </script>
+</body>
+</html>
